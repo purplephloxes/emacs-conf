@@ -90,6 +90,10 @@
 ;;; RefTex
 (add-hook 'LaTeX-mode-hook 'turn-on-reftex) ;; w/ AUCTeX LaTeX mode
 (add-hook 'latex-mode-hook 'turn-on-reftex) ;; w/ Emacs latex mode
+(setq reftex-plug-into-AUCTeX t)
+(setq reftex-enable-partial-scans t)
+(setq reftex-save-parse-info t)
+(setq reftex-use-multiple-selection-buffers t)
 ;;; custom stuff to make it not suck
 ;;;; no stolen focus
 (setq pdf-sync-forward-display-action ;; shoutout to u//karthink on r/emacs
@@ -107,3 +111,15 @@ anyway via `TeX-after-compilation-finished-functions'."
                     TeX-command-Show))
         (message "Compilation finished.")
       (funcall orig-fun command reset file-fn))))
+;;;; user macros in math completion
+(define-advice TeX--complete-find-entry (:around (orig-fun) math-user-macros)
+  "In math mode, complete all known macros instead of only the built-in
+math symbols, so that user-defined macros show up."
+  (let ((entry (funcall orig-fun)))
+    (if (and entry (eq (car entry) 'LaTeX--after-math-macro-prefix-p))
+        (list (car entry) (nth 1 entry)
+              (lambda ()
+                (append (TeX-symbol-list-filtered)
+                        (funcall (nth 2 entry))))
+              (nth 3 entry))
+      entry)))
