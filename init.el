@@ -112,14 +112,15 @@ anyway via `TeX-after-compilation-finished-functions'."
         (message "Compilation finished.")
       (funcall orig-fun command reset file-fn))))
 ;;;; user macros in math completion
-(define-advice TeX--complete-find-entry (:around (orig-fun) math-user-macros)
-  "In math mode, complete all known macros instead of only the built-in
+(with-eval-after-load 'tex
+  (define-advice TeX--complete-find-entry (:around (orig-fun) math-user-macros)
+    "In math mode, complete all known macros instead of only the built-in
 math symbols, so that user-defined macros show up."
-  (let ((entry (funcall orig-fun)))
-    (if (and entry (eq (car entry) 'LaTeX--after-math-macro-prefix-p))
-        (list (car entry) (nth 1 entry)
-              (lambda ()
-                (append (TeX-symbol-list-filtered)
-                        (funcall (nth 2 entry))))
-              (nth 3 entry))
-      entry)))
+    (let ((entry (funcall orig-fun)))
+      (if (and entry (eq (car entry) 'LaTeX--after-math-macro-prefix-p))
+          (list (car entry) (nth 1 entry)
+                (lambda ()
+                  (append (TeX-symbol-list-filtered)
+                          (funcall (nth 2 entry))))
+                (nth 3 entry))
+        entry))))
