@@ -107,7 +107,3 @@ anyway via `TeX-after-compilation-finished-functions'."
                     TeX-command-Show))
         (message "Compilation finished.")
       (funcall orig-fun command reset file-fn))))
-;;;; bind fwd search (.tex -> .pdf) (C-mouse1 for .pdf -> .tex)
-(with-eval-after-load 'tex
-  (define-key TeX-mode-map (kbd "C-c C-g")
-              #'pdf-sync-forward-search))
