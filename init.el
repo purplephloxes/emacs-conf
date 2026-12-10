@@ -16,6 +16,7 @@
 ;; basics
 (use-package magit)
 (use-package pdf-tools) ;; pdf viewing
+(use-package corfu) ;; typing suggestions
 
 ;; lang modes
 (use-package go-mode) ;; for psws
@@ -27,6 +28,12 @@
 ;; preferences
 (setq-default tab-width 3)
 (setq-default indent-tabs-mode nil)
+
+;; corfu config
+(setq corfu-auto t)
+(setq corfu-auto-delay 0.1)
+(setq corfu-auto-prefix 1)
+(global-corfu-mode 1)
 
 ;; cc setup
 (add-hook 'c-mode-hook #'eglot-ensure)
