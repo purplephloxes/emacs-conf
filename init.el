@@ -33,6 +33,8 @@
 (setq corfu-auto t)
 (setq corfu-auto-delay 0.1)
 (setq corfu-auto-prefix 1)
+(setq eglot-ignored-server-capabilities
+      '(:documentOnTypeFormattingProvider))
 (global-corfu-mode 1)
 
 ;; cc setup
