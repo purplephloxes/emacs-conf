@@ -29,6 +29,10 @@
 (setq-default tab-width 3)
 (setq-default indent-tabs-mode nil)
 
+;; eglot
+(with-eval-after-load 'eglot
+  (setopt eglot-send-changes-idle-time 0))
+
 ;; corfu config
 (setq corfu-auto t)
 (setq corfu-auto-delay 0.1)
