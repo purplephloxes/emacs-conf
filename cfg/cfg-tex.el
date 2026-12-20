@@ -32,7 +32,7 @@
 ;; synctex :(
 (setq TeX-source-correlate-method 'synctex)
 (setq TeX-source-correlate-start-server t)
-(add-hook 'TeX-mode-hook #'TeX-source-correlate mode)
+(add-hook 'TeX-mode-hook #'TeX-source-correlate-mode)
 (setq TeX-PDF-mode t)
 
 ;; compilation (oh no)
