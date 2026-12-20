@@ -25,5 +25,5 @@
       (slime))))
 (add-hook 'slime-mode-hook #'my/slime-auto-start)
 
-(provde 'cfg-cl)
+(provide 'cfg-cl)
 ;;; cfg-cl.el ends here

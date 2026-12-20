@@ -82,5 +82,5 @@ anyway via `TeX-after-compilation-finished-functions'."
               (nth 3 entry))
       entry)))
 
-(provide cfg-tex)
+(provide 'cfg-tex)
 ;;; cfg-tex.el ends here
