@@ -18,7 +18,7 @@
 
 ;; indentation
 (setq LaTeX-indent-level 3)
-(setq TeX-brace-indent-level)
+(setq TeX-brace-indent-level 3)
 
 ;; config
 (setq TeX-auto-save t)
