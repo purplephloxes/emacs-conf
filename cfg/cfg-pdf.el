@@ -13,8 +13,11 @@
 ;;; code:
 
 (use-package pdf-tools)
+
 (pdf-tools-install)
 (add-hook 'pdf-view-mode-hook #'pdf-view-roll-minor-mode)
+
+(setq pdf-view-use-scaling nil)
 
 (use-package saveplace-pdf-view
   :after pdf-tools)
