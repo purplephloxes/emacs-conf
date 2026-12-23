@@ -45,6 +45,7 @@
 (require 'cfg-qol)
 (require 'cfg-magit)
 (require 'cfg-corfu)
+(require 'cfg-elisp)
 
 ;; latex
 (require 'cfg-pdf)
