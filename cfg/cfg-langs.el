@@ -11,6 +11,7 @@
 ;;; code:
 
 ;; Fennel (a lua lisp, note "a" since there's several)
+(use-package fennel-mode)
 (add-hook 'fennel-mode-hook #'eglot-ensure)
 
 ;; Makefile

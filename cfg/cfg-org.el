@@ -1,4 +1,4 @@
-;;; cfg/cfg-org.el --- org mode! -*- lexical-bnding: t; -*-
+;;; cfg/cfg-org.el --- org mode! -*- lexical-binding: t; -*-
 
 ;;; author: purplephloxes
 

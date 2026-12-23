@@ -10,6 +10,7 @@
 
 ;;; code:
 
+(use-package powershell)
 (setq powershell-indent 3
       powershell-continuation-indent 3)
 

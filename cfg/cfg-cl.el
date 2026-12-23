@@ -10,7 +10,7 @@
 ;; Anyway, this just configures SLIME with 1 piece of convenience
 
 ;;; code:
-
+(use-package slime)
 (slime-setup '(slime-fancy slime-quicklisp slime-asdf slime-mrepl))
 (setq inferior-lisp-program "sbcl")
 
