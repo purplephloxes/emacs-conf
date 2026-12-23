@@ -22,13 +22,15 @@
 ;;; code:
 
 ;; package management
-(require 'package)
-(require 'use-package)
+(eval-and-compile
+  (require 'package)
+  (require 'use-package)
+  (package-initialize))
+
 (setq package-archives
       '(("gnu" . "https://elpa.gnu.org/packages/")
 	     ("nongnu" . "https://elpa.nongnu.org/nongnu/")
 	     ("melpa" . "https://melpa.org/packages/")))
-(package-initialize)
 (unless package-archive-contents
   (package-refresh-contents))
 (setq use-package-always-ensure t) ;; will download not-installed packages!
@@ -37,8 +39,10 @@
 (setq-default tab-width 3)
 (setq-default indent-tabs-mode nil) ;; langs may override (Go, Makefiles, etc.)
 
-;; ~/.emacs.d/cfg requireable
-(add-to-list 'load-path (expand-file-name "cfg" user-emacs-directory))
+;; ~/.emacs.d/cfg requireable & trusted
+(eval-and-compile
+  (add-to-list 'load-path (expand-file-name "cfg" user-emacs-directory)))
+(setopt trusted-content '("~/.emacs.d/cfg/"))
 
 ;;; requires:
 

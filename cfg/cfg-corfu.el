@@ -8,6 +8,7 @@
 ;; very shrimple, just like me fr (not at all)
 
 ;;; code:
+(use-package corfu)
 (setq corfu-auto t)
 (setq corfu-auto-delay 0.1)
 (setq corfu-auto-prefix 1)
