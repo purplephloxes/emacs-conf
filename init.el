@@ -51,9 +51,10 @@
 (require 'cfg-corfu)
 (require 'cfg-elisp)
 
-;; latex
+;; documents
 (require 'cfg-pdf)
 (require 'cfg-tex) ;; this one is bad
+(require 'cfg-org) ;; life in plaintext!
 
 ;; programming~!
 (require 'cfg-eglot)
@@ -62,6 +63,7 @@
 (require 'cfg-go) ;; for psws
 (require 'cfg-ps1) ;; shellpower
 (require 'cfg-f90)
+(require 'cfg-sicp) ;; wizard book :)
 (require 'cfg-langs) ;; misc
 
 ;;; init.el ends here
